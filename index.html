@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
 <body>
 <header>
  <div class="brand"><div class="logo">K+</div><div><h1>Kerolus Pharmacy Reward System</h1><div class="subtitle">برنامج مكافآت وولاء العملاء</div></div></div>
- <div class="rule">كل 1 جنيه = <b>1 نقطة</b></div>
+ <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="rule">كل 1 جنيه = <b>1 نقطة</b></div><button class="primary" id="googleSignIn">تسجيل الدخول بـ Google</button><span id="syncStatus" class="rule">المزامنة غير متصلة</span></div>
 </header>
 <main>
  <nav class="tabs no-print">
@@ -131,11 +131,15 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
  </div>
 </div>
 <footer>Kerolus Pharmacy Reward System · الإصدار الأول</footer>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const KEY='kerolus_rewards_v1';
+const KEY='kerolus_rewards_v2_fresh';
+const GOOGLE_CLIENT_ID='670283202811-97lfp8nn7s6csp435ehbf7nkqrpfip71.apps.googleusercontent.com';
+const DRIVE_FILE_NAME='kerolus-pharmacy-rewards-data-v1.json';
+let accessToken=null, driveFileId=null, syncBusy=false, lastAutoBackupDay='';
 let db=loadDB(), selectedCustomer=null, lastCardCustomer=null;
 function loadDB(){try{return JSON.parse(localStorage.getItem(KEY))||{customers:[],transactions:[]}}catch(e){return {customers:[],transactions:[]}}}
-function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function save(){localStorage.setItem(KEY,JSON.stringify(db)); localStorage.setItem(KEY+'_pending','1'); updateSyncStatus('في انتظار المزامنة'); if(accessToken) syncWithDrive().catch(e=>updateSyncStatus('تعذرت المزامنة: '+e.message,true));}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function id(){return 'KRP-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
 function points(c){return c.points||0}
@@ -234,6 +238,21 @@ document.getElementById('historySearch').addEventListener('input',renderHistory)
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));if(b.dataset.tab==='customers')renderCustomers();if(b.dataset.tab==='history')renderHistory()});
 document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kerolus-rewards-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);setMessage(document.getElementById('backupMessage'),'تم تنزيل النسخة الاحتياطية.')};
 document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.customers)||!Array.isArray(data.transactions))throw Error();if(!confirm('استعادة النسخة ستستبدل البيانات الحالية. هل تريد المتابعة؟'))return;db=data;save();renderCustomers();renderHistory();setMessage(document.getElementById('backupMessage'),'تمت استعادة البيانات بنجاح.')}catch(err){setMessage(document.getElementById('backupMessage'),'ملف النسخة الاحتياطية غير صالح.',true)}e.target.value=''};
+
+// Google Drive appDataFolder sync: local-first, transaction IDs are merged idempotently.
+function updateSyncStatus(message,error=false){const el=document.getElementById('syncStatus');if(el){el.textContent=message;el.style.background=error?'#fff0f0':'#ffffff15';el.style.color=error?'#a22':'white';}}
+function loadGis(){return new Promise((resolve,reject)=>{let n=0;const t=setInterval(()=>{if(window.google?.accounts?.oauth2){clearInterval(t);resolve()}else if(++n>100){clearInterval(t);reject(new Error('تعذر تحميل خدمة تسجيل Google.'))}},100)});}
+async function googleLogin(){try{await loadGis();const client=google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:'https://www.googleapis.com/auth/drive.appdata',callback:async(resp)=>{if(resp.error){updateSyncStatus('فشل تسجيل الدخول',true);return}accessToken=resp.access_token;document.getElementById('googleSignIn').textContent='تجديد اتصال Google';updateSyncStatus('تم تسجيل الدخول، جاري المزامنة');try{await syncWithDrive();}catch(e){updateSyncStatus('خطأ مزامنة: '+e.message,true)}}});client.requestAccessToken({prompt:'consent'});}catch(e){updateSyncStatus(e.message,true)}}
+document.getElementById('googleSignIn').onclick=googleLogin;
+async function driveRequest(url,options={}){const res=await fetch(url,{...options,headers:{...(options.headers||{}),Authorization:'Bearer '+accessToken}});if(!res.ok){let body='';try{body=await res.text()}catch{}throw new Error('Google Drive ('+res.status+'): '+body.slice(0,180))}if(res.status===204)return null;return res.json();}
+async function findDriveFile(){const q=encodeURIComponent("name='"+DRIVE_FILE_NAME+"' and 'appDataFolder' in parents and trashed=false");const data=await driveRequest('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q='+q+'&fields=files(id,name,modifiedTime)');return data.files?.[0]||null;}
+function mergeDB(local,remote){const customers=new Map();for(const c of [...(remote.customers||[]),...(local.customers||[])]){const old=customers.get(c.id);customers.set(c.id,old?{...old,...c}:c)}const tx=new Map();for(const t of [...(remote.transactions||[]),...(local.transactions||[])])if(t?.id)tx.set(t.id,t);const transactions=[...tx.values()].sort((a,b)=>new Date(b.date)-new Date(a.date));const list=[...customers.values()];for(const c of list){const own=transactions.filter(t=>t.customerId===c.id);c.points=own.reduce((sum,t)=>sum+(Number(t.earned)||0),0);c.visits=own.filter(t=>t.type!=='redeem').length;c.totalSpent=own.reduce((sum,t)=>sum+(Number(t.amount)||0),0);}return {customers:list,transactions};}
+async function writeDriveFile(data){const metadata={name:DRIVE_FILE_NAME,mimeType:'application/json',...(driveFileId?{}:{parents:['appDataFolder']})};const boundary='kerolus_sync_boundary';const body='--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(metadata)+'\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n'+JSON.stringify(data)+'\r\n--'+boundary+'--';const url=driveFileId?'https://www.googleapis.com/upload/drive/v3/files/'+driveFileId+'?uploadType=multipart':'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';const result=await driveRequest(url,{method:driveFileId?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body});driveFileId=result.id||driveFileId;}
+async function syncWithDrive(){if(!accessToken||syncBusy)return;syncBusy=true;updateSyncStatus('جاري دمج البيانات...');try{const f=await findDriveFile();driveFileId=f?.id||null;let remote={customers:[],transactions:[]};if(driveFileId){remote=await driveRequest('https://www.googleapis.com/drive/v3/files/'+driveFileId+'?alt=media');if(!Array.isArray(remote.customers)||!Array.isArray(remote.transactions))throw new Error('ملف بيانات Drive غير صالح');}db=mergeDB(db,remote);localStorage.setItem(KEY,JSON.stringify(db));await writeDriveFile(db);localStorage.removeItem(KEY+'_pending');renderCustomers();renderHistory();if(selectedCustomer){selectedCustomer=db.customers.find(c=>c.id===selectedCustomer.id)||null;if(selectedCustomer)showCustomer(selectedCustomer)}updateSyncStatus('متصل · آخر مزامنة '+new Date().toLocaleTimeString('ar-EG'));}finally{syncBusy=false}}
+async function createDriveBackup(){if(!accessToken)return;const day=new Date().toISOString().slice(0,10);const name='kerolus-rewards-backup-'+day+'-'+Date.now()+'.json';const metadata={name,mimeType:'application/json',parents:['appDataFolder']};const boundary='kerolus_backup_boundary';const body='--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(metadata)+'\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n'+JSON.stringify(db)+'\r\n--'+boundary+'--';await driveRequest('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body});const q=encodeURIComponent("name contains 'kerolus-rewards-backup-' and 'appDataFolder' in parents and trashed=false");const files=await driveRequest('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q='+q+'&pageSize=100&fields=files(id,name,createdTime)');const old=(files.files||[]).sort((a,b)=>new Date(b.createdTime)-new Date(a.createdTime)).slice(30);for(const f of old)await driveRequest('https://www.googleapis.com/drive/v3/files/'+f.id,{method:'DELETE'});}
+setInterval(()=>{if(accessToken&&localStorage.getItem(KEY+'_pending')==='1')syncWithDrive().catch(e=>updateSyncStatus('تعذرت المزامنة: '+e.message,true));},20000);
+setInterval(()=>{if(!accessToken)return;const d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),minutes=d.getHours()*60+d.getMinutes();const slot=minutes>=14*60?'14':(minutes<60?'00':'');if(slot&&lastAutoBackupDay!==day+'-'+slot){lastAutoBackupDay=day+'-'+slot;createDriveBackup().then(()=>updateSyncStatus('تم النسخ الاحتياطي التلقائي')).catch(e=>updateSyncStatus('فشل النسخ الاحتياطي: '+e.message,true));}},60000);
+
 renderCustomers();renderHistory();document.getElementById('scanInput').focus();
 </script>
 </body></html>

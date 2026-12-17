@@ -1,33 +1,42 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kerolus Pharmacy Reward System</title>
 <style>
-:root{--navy:#34383d;--green:#ed8b24;--greenbg:#fff3e5;--orange:#ed8b24;--bg:#f1f2f3;--card:#fff;--ink:#292d32;--muted:#747b83;--line:#dfe2e5;--red:#c94444}
+:root {
+ --dark:#34383d;
+ --orange:#ed8b24;
+ --bg:#f1f2f3;
+ --white:#fff;
+ --text:#292d32;
+ --muted:#747b83;
+ --line:#dfe2e5;
+ --red:#c94444;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--text)}
 header{background:linear-gradient(120deg,#292d32,#50565d);color:white;padding:20px max(18px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{width:48px;height:48px;border-radius:14px;background:#fff;color:var(--orange);display:grid;place-items:center;font-size:25px;font-weight:bold}
+.logo{width:48px;height:48px;border-radius:14px;background:white;color:var(--orange);display:grid;place-items:center;font-size:25px;font-weight:bold}
 h1{font-size:19px;margin:0 0 5px}
 .subtitle{font-size:12px;color:#cbd8e6}
 .rule{border:1px solid #ffffff45;background:#ffffff15;border-radius:12px;padding:10px 13px;font-size:13px}
 main{max-width:1120px;margin:23px auto;padding:0 16px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}
-.tab{border:1px solid var(--line);background:#fff;color:var(--muted);padding:11px 15px;border-radius:11px;cursor:pointer;font-weight:bold;font-family:inherit}
-.tab.active{background:#454b52;color:#fff;border-color:#454b52}
+.tab{border:1px solid var(--line);background:white;color:var(--muted);padding:11px 15px;border-radius:11px;cursor:pointer;font-weight:bold;font-family:inherit}
+.tab.active{background:#454b52;color:white;border-color:#454b52}
 .panel{display:none}
 .panel.active{display:block}
 .layout{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 5px 18px #17324d08;margin-bottom:15px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 5px 18px #17324d08;margin-bottom:15px}
 h2{font-size:17px;margin:0 0 15px}
 .muted{color:var(--muted);font-size:12px}
 .field{margin:12px 0}
 .field label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}
-input{width:100%;padding:12px 13px;border:1px solid #dce4ed;border-radius:10px;font:inherit;background:#fff;outline:none}
+input{width:100%;padding:12px 13px;border:1px solid #dce4ed;border-radius:10px;font:inherit;background:white;outline:none}
 input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ed8b241c}
 button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:bold}
 button:disabled{opacity:.5;cursor:not-allowed}
@@ -41,42 +50,36 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .customer-name{font-size:18px;font-weight:bold}
 .points{font-size:25px;color:var(--orange);font-weight:bold}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}
-.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.stat{background:white;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
 .stat b{display:block;font-size:17px;margin-bottom:4px}
 .stat span{font-size:11px;color:var(--muted)}
-.notice{padding:11px 13px;border-radius:10px;background:var(--greenbg);color:#a95d0c;font-size:13px;margin-top:10px}
+.notice{padding:11px 13px;border-radius:10px;background:#fff3e5;color:#a95d0c;font-size:13px;margin-top:10px}
 .error{background:#fff0f0;color:#a22}
 .empty{color:var(--muted);text-align:center;padding:24px 10px}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{text-align:right;padding:11px 8px;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-weight:normal;background:#fafbfd}
-.badge{font-size:11px;background:var(--greenbg);color:var(--orange);padding:5px 8px;border-radius:20px;white-space:nowrap}
-#barcodeArea{background:#fff;border:1px dashed #cbd5e1;border-radius:12px;text-align:center;padding:14px;margin-top:12px;display:none}
-#barcodeArea svg{max-width:100%;height:70px}
-#barcodeArea canvas{max-width:100%}
+.badge{font-size:11px;background:#fff3e5;color:var(--orange);padding:5px 8px;border-radius:20px;white-space:nowrap}
 .detail-overlay{position:fixed;inset:0;background:#17191dcc;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
-.detail-box{background:#fff;border-radius:18px;width:min(900px,100%);max-height:90vh;overflow:auto;padding:22px;box-shadow:0 20px 70px #0004;border-top:5px solid var(--orange)}
+.detail-box{background:white;border-radius:18px;width:min(900px,100%);max-height:90vh;overflow:auto;padding:22px;border-top:5px solid var(--orange)}
 .detail-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .detail-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
 .detail-metrics .stat{background:#f7f7f7}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+#barcodeArea{background:white;border:1px dashed #cbd5e1;border-radius:12px;text-align:center;padding:14px;margin-top:12px;display:none}
+#barcodeArea svg{max-width:100%;height:70px}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
-@media(max-width:760px){
-.layout{grid-template-columns:1fr}
-.stats{grid-template-columns:1fr 1fr}
-.card{padding:15px}
-header{padding:17px}
-}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.card{padding:15px}header{padding:17px}}
 @media print{
 body.printing-card *{visibility:hidden!important}
 body.printing-card #barcodeArea,body.printing-card #barcodeArea *{visibility:visible!important}
 body.printing-card #barcodeArea{display:block!important;position:absolute!important;left:0!important;top:0!important;width:100%!important;border:0!important;margin:0!important;padding:24px!important}
 body.printing-card #barcodeArea svg{width:320px!important;height:90px!important}
-body:not(.printing-card) header,body:not(.printing-card) .tabs,body:not(.printing-card) .no-print,body:not(.printing-card) footer{display:none!important}
 }
 </style>
 </head>
 <body>
+
 <header>
  <div class="brand">
   <div class="logo">K+</div>
@@ -93,7 +96,7 @@ body:not(.printing-card) header,body:not(.printing-card) .tabs,body:not(.printin
 </header>
 
 <main>
- <nav class="tabs no-print">
+ <nav class="tabs">
   <button class="tab active" data-tab="cashier">الكاشير</button>
   <button class="tab" data-tab="customers">العملاء</button>
   <button class="tab" data-tab="history">سجل العمليات</button>
@@ -106,14 +109,14 @@ body:not(.printing-card) header,body:not(.printing-card) .tabs,body:not(.printin
     <h2>البحث عن العميل</h2>
     <div class="field">
      <label for="scanInput">امسح باركود العميل أو اكتب رقم الموبايل / كود العميل</label>
-     <input id="scanInput" autocomplete="off" placeholder="امسح الكود هنا أو اكتب الرقم..." autofocus>
+     <input id="scanInput" autocomplete="off" placeholder="امسح الكود هنا أو اكتب الرقم...">
     </div>
-    <div class="actions no-print">
+    <div class="actions">
      <button class="primary" id="findBtn">بحث</button>
      <button class="secondary" id="clearBtn">مسح</button>
     </div>
     <div id="customerResult"></div>
-    <div class="notice">قارئ الباركود USB غالبًا بيشتغل كأنه لوحة مفاتيح: وجّه المؤشر لمربع البحث وامسح الكود.</div>
+    <div class="notice">قارئ الباركود USB غالبًا بيشتغل كأنه لوحة مفاتيح.</div>
    </div>
 
    <div class="card">
@@ -124,7 +127,7 @@ body:not(.printing-card) header,body:not(.printing-card) .tabs,body:not(.printin
      <input id="invoiceAmount" type="number" min="0.01" step="0.01" placeholder="مثال: 250">
     </div>
     <div class="field">
-     <label for="invoiceId">رقم الفاتورة (اختياري لكن يُفضّل إدخاله)</label>
+     <label for="invoiceId">رقم الفاتورة (اختياري)</label>
      <input id="invoiceId" placeholder="مثال: 10458">
     </div>
     <div class="customer" id="calculation" style="display:none">
@@ -169,7 +172,7 @@ body:not(.printing-card) header,body:not(.printing-card) .tabs,body:not(.printin
   <div class="card" id="barcodeCard" style="display:none">
    <div class="toolbar">
     <h2 style="margin:0">كارت العميل</h2>
-    <div class="actions no-print">
+    <div class="actions">
      <button class="secondary" id="printCard">طباعة الكارت</button>
      <button class="secondary" id="closeCard">إغلاق</button>
     </div>
@@ -177,7 +180,7 @@ body:not(.printing-card) header,body:not(.printing-card) .tabs,body:not(.printin
    <div id="cardDetails"></div>
    <div id="barcodeArea">
     <div style="font-weight:bold;margin-bottom:7px">Kerolus Pharmacy Rewards</div>
-    <div class="print-card-name" id="printCardName" style="font-weight:bold"></div>
+    <div id="printCardName" style="font-weight:bold"></div>
     <svg id="barcode"></svg>
     <div id="codeText" style="font-size:12px;margin-top:5px"></div>
     <div style="font-size:11px;color:#718096;margin-top:7px">احتفظ بالكارت وامسح الكود عند كل زيارة</div>
@@ -208,7 +211,7 @@ body:not(.printing-card) header,body:not(.printing-card) .tabs,body:not(.printin
     </label>
    </div>
    <div id="backupMessage"></div>
-   <div class="notice">النسخ التلقائي على Google Drive في الساعة 2 ظهرًا ومنتصف الليل، بشرط أن يكون البرنامج مفتوحًا ومتصلًا بحساب Google. يُحتفظ بآخر 30 نسخة تلقائية.</div>
+   <div class="notice">النسخ التلقائي يعمل الساعة 2 ظهرًا ومنتصف الليل طالما البرنامج مفتوح ومتصل بـ Google. يُحتفظ بآخر 30 نسخة تلقائية.</div>
   </div>
  </section>
 </main>
@@ -220,9 +223,7 @@ body:not(.printing-card) header,body:not(.printing-card) .tabs,body:not(.printin
     <h2 id="detailName" style="margin:0 0 5px">صفحة العميل</h2>
     <div class="muted" id="detailContact"></div>
    </div>
-   <div class="actions no-print">
-    <button class="secondary" onclick="closeCustomerDetails()">إغلاق</button>
-   </div>
+   <button class="secondary" onclick="closeCustomerDetails()">إغلاق</button>
   </div>
   <div class="detail-metrics" id="detailMetrics"></div>
   <h2>فواتير العميل</h2>
@@ -230,7 +231,7 @@ body:not(.printing-card) header,body:not(.printing-card) .tabs,body:not(.printin
  </div>
 </div>
 
-<footer>Kerolus Pharmacy Reward System · الإصدار الأول</footer>
+<footer>Kerolus Pharmacy Reward System</footer>
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
@@ -246,7 +247,6 @@ let syncBusy=false;
 let lastAutoBackupDay='';
 let db=loadDB();
 let selectedCustomer=null;
-let lastCardCustomer=null;
 
 function loadDB(){
  try{
@@ -269,11 +269,7 @@ function save(){
 
 function esc(s){
  return String(s??'').replace(/[&<>"']/g,c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
  }[c]));
 }
 
@@ -281,9 +277,7 @@ function id(){
  return 'KRP-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
 }
 
-function points(c){
- return Number(c.points)||0;
-}
+function points(c){return Number(c.points)||0;}
 
 function findCustomer(q){
  q=q.trim().toLowerCase();
@@ -323,7 +317,7 @@ function showCustomer(c){
    <div class="stat"><b>${c.visits||0}</b><span>عدد الفواتير</span></div>
    <div class="stat"><b>${(c.totalSpent||0).toLocaleString('en-US')}</b><span>إجمالي المشتريات ج.م</span></div>
   </div>
-  <div class="actions no-print" style="margin-top:12px">
+  <div class="actions" style="margin-top:12px">
    <button class="secondary" onclick="openCard('${c.id}')">عرض كارت العميل</button>
    <button class="primary" onclick="openCustomerDetails('${c.id}')">صفحة العميل والفواتير</button>
    <button class="danger" onclick="redeemPoints('${c.id}')">Redeem استبدال نقاط</button>
@@ -336,27 +330,24 @@ function showCustomer(c){
 }
 
 function search(){
- const q=document.getElementById('scanInput').value;
- showCustomer(findCustomer(q));
+ showCustomer(findCustomer(document.getElementById('scanInput').value));
 }
 
 document.getElementById('findBtn').onclick=search;
 
 document.getElementById('scanInput').addEventListener('keydown',e=>{
- if(e.key==='Enter'){
-  e.preventDefault();
-  search();
- }
+ if(e.key==='Enter'){e.preventDefault();search();}
 });
 
 document.getElementById('clearBtn').onclick=()=>{
  document.getElementById('scanInput').value='';
- selectedCustomer=null;
- document.getElementById('customerResult').innerHTML='';
  document.getElementById('invoiceAmount').value='';
  document.getElementById('invoiceId').value='';
+ selectedCustomer=null;
+ document.getElementById('customerResult').innerHTML='';
  document.getElementById('calculation').style.display='none';
  document.getElementById('addPointsBtn').disabled=true;
+ document.getElementById('invoiceHint').textContent='ابحث عن العميل أولًا لبدء تسجيل الفاتورة.';
  document.getElementById('scanInput').focus();
 };
 
@@ -392,13 +383,12 @@ document.getElementById('addPointsBtn').onclick=()=>{
  }
 
  if(invoice&&db.transactions.some(t=>t.invoice===invoice)){
-  setMessage(msg,'رقم الفاتورة ده مسجل قبل كده. لم تتم إضافة نقاط مكررة.',true);
+  setMessage(msg,'رقم الفاتورة ده مسجل قبل كده.',true);
   return;
  }
 
  const earned=Math.floor(amount);
  const c=db.customers.find(x=>x.id===selectedCustomer.id);
-
  if(!c)return;
 
  c.points=(c.points||0)+earned;
@@ -406,14 +396,8 @@ document.getElementById('addPointsBtn').onclick=()=>{
  c.totalSpent=(c.totalSpent||0)+amount;
 
  db.transactions.unshift({
-  id:id(),
-  customerId:c.id,
-  name:c.name,
-  phone:c.phone,
-  invoice,
-  amount,
-  earned,
-  date:new Date().toISOString()
+  id:id(),customerId:c.id,name:c.name,phone:c.phone,
+  invoice,amount,earned,date:new Date().toISOString()
  });
 
  save();
@@ -438,41 +422,21 @@ function redeemPoints(cid){
  if(!c)return;
 
  const available=points(c);
-
- if(available<=0){
-  alert('لا يوجد رصيد نقاط متاح للاستبدال.');
-  return;
- }
+ if(available<=0){alert('لا يوجد رصيد نقاط متاح للاستبدال.');return;}
 
  const raw=prompt(`رصيد ${c.name}: ${available} نقطة\nاكتب عدد النقاط المراد استبدالها:`);
  if(raw===null)return;
 
  const amount=Number(raw);
-
- if(!Number.isInteger(amount)||amount<=0){
-  alert('اكتب عدد نقاط صحيحًا (عددًا صحيحًا أكبر من صفر).');
-  return;
- }
-
- if(amount>available){
-  alert('الرصيد غير كافٍ. لا يمكن استبدال أكثر من الرصيد المتاح.');
-  return;
- }
-
+ if(!Number.isInteger(amount)||amount<=0){alert('اكتب عدد نقاط صحيحًا أكبر من صفر.');return;}
+ if(amount>available){alert('الرصيد غير كافٍ.');return;}
  if(!confirm(`تأكيد استبدال ${amount} نقطة من حساب ${c.name}؟`))return;
 
  c.points=available-amount;
 
  db.transactions.unshift({
-  id:id(),
-  type:'redeem',
-  customerId:c.id,
-  name:c.name,
-  phone:c.phone,
-  invoice:'استبدال نقاط',
-  amount:0,
-  earned:-amount,
-  redeemed:amount,
+  id:id(),type:'redeem',customerId:c.id,name:c.name,phone:c.phone,
+  invoice:'استبدال نقاط',amount:0,earned:-amount,redeemed:amount,
   date:new Date().toISOString()
  });
 
@@ -480,9 +444,7 @@ function redeemPoints(cid){
  renderCustomers();
  renderHistory();
 
- if(selectedCustomer&&selectedCustomer.id===c.id){
-  showCustomer(c);
- }
+ if(selectedCustomer&&selectedCustomer.id===c.id)showCustomer(c);
 
  alert(`تم استبدال ${amount} نقطة بنجاح. الرصيد المتبقي: ${c.points} نقطة.`);
 }
@@ -492,25 +454,12 @@ document.getElementById('createCustomer').onclick=()=>{
  const phone=document.getElementById('newPhone').value.trim();
  const el=document.getElementById('createMessage');
 
- if(!name||!phone){
-  setMessage(el,'اكتب اسم العميل ورقم الموبايل.',true);
-  return;
- }
-
- if(db.customers.some(c=>c.phone===phone)){
-  setMessage(el,'رقم الموبايل مسجل بالفعل.',true);
-  return;
- }
+ if(!name||!phone){setMessage(el,'اكتب اسم العميل ورقم الموبايل.',true);return;}
+ if(db.customers.some(c=>c.phone===phone)){setMessage(el,'رقم الموبايل مسجل بالفعل.',true);return;}
 
  const c={
-  id:id(),
-  code:'K-'+Math.random().toString(10).slice(2,10),
-  name,
-  phone,
-  points:0,
-  visits:0,
-  totalSpent:0,
-  created:new Date().toISOString()
+  id:id(),code:'K-'+Math.random().toString(10).slice(2,10),
+  name,phone,points:0,visits:0,totalSpent:0,created:new Date().toISOString()
  };
 
  db.customers.push(c);
@@ -518,7 +467,6 @@ document.getElementById('createCustomer').onclick=()=>{
 
  document.getElementById('newName').value='';
  document.getElementById('newPhone').value='';
-
  setMessage(el,'تم تسجيل العميل بنجاح وإنشاء كود الولاء الخاص به.');
  openCard(c.id);
  renderCustomers();
@@ -528,37 +476,27 @@ function openCard(cid){
  const c=db.customers.find(x=>x.id===cid);
  if(!c)return;
 
- lastCardCustomer=c;
  document.getElementById('barcodeCard').style.display='block';
  document.getElementById('cardDetails').innerHTML=`<b>${esc(c.name)}</b><div class="muted">${esc(c.phone)} · الرصيد: ${points(c)} نقطة</div>`;
  document.getElementById('codeText').textContent=c.code;
  document.getElementById('printCardName').textContent=c.name;
  document.getElementById('barcodeArea').style.display='block';
-
  drawBarcode(c.code);
-
- document.getElementById('barcodeCard').scrollIntoView({
-  behavior:'smooth',
-  block:'center'
- });
+ document.getElementById('barcodeCard').scrollIntoView({behavior:'smooth',block:'center'});
 }
 
 function drawBarcode(value){
  const svg=document.getElementById('barcode');
  svg.innerHTML='';
-
  let bits='11010011100';
 
  for(const ch of value){
   let n=ch.charCodeAt(0);
-  for(let i=0;i<7;i++){
-   bits+=(n>>i&1)?'111':'100';
-  }
+  for(let i=0;i<7;i++)bits+=(n>>i&1)?'111':'100';
   bits+='0';
  }
 
  bits+='1100011101011';
-
  let x=8;
 
  for(const b of bits){
@@ -583,9 +521,7 @@ document.getElementById('printCard').onclick=()=>{
  window.print();
 };
 
-window.addEventListener('afterprint',()=>{
- document.body.classList.remove('printing-card');
-});
+window.addEventListener('afterprint',()=>document.body.classList.remove('printing-card'));
 
 document.getElementById('closeCard').onclick=()=>{
  document.getElementById('barcodeCard').style.display='none';
@@ -595,9 +531,7 @@ function openCustomerDetails(cid){
  const c=db.customers.find(x=>x.id===cid);
  if(!c)return;
 
- const tx=db.transactions
-  .filter(t=>t.customerId===cid)
-  .sort((a,b)=>new Date(b.date)-new Date(a.date));
+ const tx=db.transactions.filter(t=>t.customerId===cid).sort((a,b)=>new Date(b.date)-new Date(a.date));
 
  document.getElementById('detailName').textContent=c.name;
  document.getElementById('detailContact').textContent=c.phone+' · كود العميل: '+c.code;
@@ -609,24 +543,14 @@ function openCustomerDetails(cid){
 
  document.getElementById('detailInvoices').innerHTML=tx.length?`
  <table>
-  <thead>
-   <tr>
-    <th>التاريخ والوقت</th>
-    <th>رقم الفاتورة</th>
-    <th>القيمة</th>
-    <th>النقاط المكتسبة</th>
-   </tr>
-  </thead>
-  <tbody>
-   ${tx.map(t=>`
-   <tr>
-    <td>${new Date(t.date).toLocaleString('ar-EG')}</td>
-    <td>${esc(t.type==='redeem'?'استبدال نقاط':(t.invoice||'—'))}</td>
-    <td>${t.type==='redeem'?'—':Number(t.amount).toFixed(2)+' ج.م'}</td>
-    <td style="color:${t.type==='redeem'?'var(--red)':'var(--orange)'};font-weight:bold">${t.type==='redeem'?'-'+(t.redeemed||Math.abs(t.earned)):'+'+t.earned}</td>
-   </tr>`).join('')}
-  </tbody>
- </table>`:'<div class="empty">لا توجد فواتير مسجلة لهذا العميل حتى الآن.</div>';
+ <thead><tr><th>التاريخ والوقت</th><th>رقم الفاتورة</th><th>القيمة</th><th>النقاط</th></tr></thead>
+ <tbody>${tx.map(t=>`
+ <tr>
+ <td>${new Date(t.date).toLocaleString('ar-EG')}</td>
+ <td>${esc(t.type==='redeem'?'استبدال نقاط':(t.invoice||'—'))}</td>
+ <td>${t.type==='redeem'?'—':Number(t.amount).toFixed(2)+' ج.م'}</td>
+ <td style="color:${t.type==='redeem'?'var(--red)':'var(--orange)'};font-weight:bold">${t.type==='redeem'?'-'+(t.redeemed||Math.abs(t.earned)):'+'+t.earned}</td>
+ </tr>`).join('')}</tbody></table>`:'<div class="empty">لا توجد فواتير مسجلة لهذا العميل.</div>';
 
  document.getElementById('detailOverlay').style.display='flex';
 }
@@ -637,59 +561,39 @@ function closeCustomerDetails(){
 
 function renderCustomers(){
  const q=(document.getElementById('customerSearch')?.value||'').toLowerCase();
-
- const arr=db.customers.filter(c=>
-  (c.name+' '+c.phone+' '+c.code).toLowerCase().includes(q)
- );
+ const arr=db.customers.filter(c=>(c.name+' '+c.phone+' '+c.code).toLowerCase().includes(q));
 
  document.getElementById('customerList').innerHTML=arr.length?`
  <table>
-  <thead>
-   <tr><th>العميل</th><th>الموبايل</th><th>النقاط</th><th></th></tr>
-  </thead>
-  <tbody>
-   ${arr.map(c=>`
-   <tr>
-    <td>${esc(c.name)}</td>
-    <td>${esc(c.phone)}</td>
-    <td>${points(c)}</td>
-    <td>
-     <div class="actions">
-      <button class="secondary" onclick="openCard('${c.id}')">الكارت</button>
-      <button class="primary" onclick="openCustomerDetails('${c.id}')">التفاصيل</button>
-      <button class="danger" onclick="redeemPoints('${c.id}')">Redeem</button>
-     </div>
-    </td>
-   </tr>`).join('')}
-  </tbody>
- </table>`:'<div class="empty">لا يوجد عملاء حتى الآن.</div>';
+ <thead><tr><th>العميل</th><th>الموبايل</th><th>النقاط</th><th></th></tr></thead>
+ <tbody>${arr.map(c=>`
+ <tr>
+ <td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${points(c)}</td>
+ <td><div class="actions">
+ <button class="secondary" onclick="openCard('${c.id}')">الكارت</button>
+ <button class="primary" onclick="openCustomerDetails('${c.id}')">التفاصيل</button>
+ <button class="danger" onclick="redeemPoints('${c.id}')">Redeem</button>
+ </div></td>
+ </tr>`).join('')}</tbody></table>`:'<div class="empty">لا يوجد عملاء حتى الآن.</div>';
 }
 
 document.getElementById('customerSearch').addEventListener('input',renderCustomers);
 
 function renderHistory(){
  const q=(document.getElementById('historySearch')?.value||'').toLowerCase();
-
- const arr=db.transactions.filter(t=>
-  ((t.name||'')+' '+(t.phone||'')+' '+(t.invoice||'')).toLowerCase().includes(q)
- );
+ const arr=db.transactions.filter(t=>((t.name||'')+' '+(t.phone||'')+' '+(t.invoice||'')).toLowerCase().includes(q));
 
  document.getElementById('historyTable').innerHTML=arr.length?`
  <table>
-  <thead>
-   <tr><th>التاريخ</th><th>العميل</th><th>الفاتورة</th><th>القيمة</th><th>النقاط</th></tr>
-  </thead>
-  <tbody>
-   ${arr.map(t=>`
-   <tr>
-    <td>${new Date(t.date).toLocaleString('ar-EG')}</td>
-    <td>${esc(t.name)}</td>
-    <td>${esc(t.type==='redeem'?'استبدال نقاط':(t.invoice||'—'))}</td>
-    <td>${t.type==='redeem'?'—':Number(t.amount).toFixed(2)+' ج.م'}</td>
-    <td style="color:${t.type==='redeem'?'var(--red)':'var(--orange)'};font-weight:bold">${t.type==='redeem'?'-'+(t.redeemed||Math.abs(t.earned)):'+'+t.earned}</td>
-   </tr>`).join('')}
-  </tbody>
- </table>`:'<div class="empty">لا توجد عمليات مسجلة.</div>';
+ <thead><tr><th>التاريخ</th><th>العميل</th><th>الفاتورة</th><th>القيمة</th><th>النقاط</th></tr></thead>
+ <tbody>${arr.map(t=>`
+ <tr>
+ <td>${new Date(t.date).toLocaleString('ar-EG')}</td>
+ <td>${esc(t.name)}</td>
+ <td>${esc(t.type==='redeem'?'استبدال نقاط':(t.invoice||'—'))}</td>
+ <td>${t.type==='redeem'?'—':Number(t.amount).toFixed(2)+' ج.م'}</td>
+ <td style="color:${t.type==='redeem'?'var(--red)':'var(--orange)'};font-weight:bold">${t.type==='redeem'?'-'+(t.redeemed||Math.abs(t.earned)):'+'+t.earned}</td>
+ </tr>`).join('')}</tbody></table>`:'<div class="empty">لا توجد عمليات مسجلة.</div>';
 }
 
 document.getElementById('historySearch').addEventListener('input',renderHistory);
@@ -698,22 +602,18 @@ document.querySelectorAll('.tab').forEach(b=>{
  b.onclick=()=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));
-
   if(b.dataset.tab==='customers')renderCustomers();
   if(b.dataset.tab==='history')renderHistory();
- }
+ };
 });
 
 document.getElementById('exportBtn').onclick=()=>{
  const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
  const a=document.createElement('a');
-
  a.href=URL.createObjectURL(blob);
  a.download='kerolus-rewards-backup-'+new Date().toISOString().slice(0,10)+'.json';
  a.click();
-
  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-
  setMessage(document.getElementById('backupMessage'),'تم تنزيل النسخة الاحتياطية على الجهاز.');
 };
 
@@ -725,10 +625,10 @@ document.getElementById('importFile').onchange=async e=>{
   const data=JSON.parse(await f.text());
 
   if(!Array.isArray(data.customers)||!Array.isArray(data.transactions)){
-   throw new Error('Invalid backup');
+   throw new Error('ملف غير صالح');
   }
 
-  if(!confirm('استعادة النسخة ستستبدل البيانات الحالية.\nهل تريد المتابعة؟')){
+  if(!confirm('استعادة النسخة ستستبدل البيانات الحالية. هل تريد المتابعة؟')){
    e.target.value='';
    return;
   }
@@ -737,7 +637,6 @@ document.getElementById('importFile').onchange=async e=>{
   save();
   renderCustomers();
   renderHistory();
-
   setMessage(document.getElementById('backupMessage'),'تمت استعادة البيانات بنجاح.');
  }catch(err){
   setMessage(document.getElementById('backupMessage'),'ملف النسخة الاحتياطية غير صالح.',true);
@@ -746,10 +645,9 @@ document.getElementById('importFile').onchange=async e=>{
  e.target.value='';
 };
 
-// Google Drive synchronization
+// Google authentication
 function updateSyncStatus(message,error=false){
  const el=document.getElementById('syncStatus');
-
  if(el){
   el.textContent=message;
   el.style.background=error?'#fff0f0':'#ffffff15';
@@ -760,7 +658,6 @@ function updateSyncStatus(message,error=false){
 function loadGis(){
  return new Promise((resolve,reject)=>{
   let n=0;
-
   const t=setInterval(()=>{
    if(window.google?.accounts?.oauth2){
     clearInterval(t);
@@ -773,7 +670,7 @@ function loadGis(){
  });
 }
 
-async function googleLogin(silent=false){
+async function googleLogin(){
  try{
   await loadGis();
 
@@ -783,38 +680,44 @@ async function googleLogin(silent=false){
 
    callback:async(resp)=>{
     if(resp.error){
-     if(silent){
-      updateSyncStatus('اضغط تسجيل الدخول للاتصال بـ Google');
-     }else{
-      updateSyncStatus('فشل تسجيل الدخول: '+resp.error,true);
-     }
+     accessToken=null;
+     updateSyncStatus('فشل تسجيل الدخول: '+resp.error,true);
+     return;
+    }
+
+    if(!resp.access_token){
+     updateSyncStatus('لم يتم استلام رمز الاتصال',true);
      return;
     }
 
     accessToken=resp.access_token;
-
-    document.getElementById('googleSignIn').textContent='تجديد اتصال Google';
-    updateSyncStatus('تم تسجيل الدخول، جاري المزامنة');
+    document.getElementById('googleSignIn').textContent='إعادة الاتصال بـ Google';
+    updateSyncStatus('تم الاتصال، جاري المزامنة');
 
     try{
      await syncWithDrive();
     }catch(e){
-     updateSyncStatus('خطأ مزامنة: '+e.message,true);
+     accessToken=null;
+     updateSyncStatus('فشلت المزامنة: '+e.message,true);
     }
+   },
+
+   error_callback:(error)=>{
+    updateSyncStatus('تعذر الاتصال بـ Google',true);
    }
   });
 
-  client.requestAccessToken({
-   prompt:silent?'':'consent'
-  });
+  // لا نفرض اختيار الحساب أو الموافقة في كل مرة
+  client.requestAccessToken({prompt:''});
 
  }catch(e){
-  updateSyncStatus(e.message,true);
+  updateSyncStatus('خطأ اتصال: '+e.message,true);
  }
 }
 
-document.getElementById('googleSignIn').onclick=()=>googleLogin(false);
+document.getElementById('googleSignIn').onclick=googleLogin;
 
+// Google Drive API
 async function driveRequest(url,options={}){
  const res=await fetch(url,{
   ...options,
@@ -826,22 +729,17 @@ async function driveRequest(url,options={}){
 
  if(!res.ok){
   let body='';
-  try{body=await res.text()}catch{}
+  try{body=await res.text();}catch(e){}
   throw new Error('Google Drive ('+res.status+'): '+body.slice(0,180));
  }
 
  if(res.status===204)return null;
-
  return res.json();
 }
 
 async function findDriveFile(){
  const q=encodeURIComponent("name='"+DRIVE_FILE_NAME+"' and 'appDataFolder' in parents and trashed=false");
-
- const data=await driveRequest(
-  'https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q='+q+'&fields=files(id,name,modifiedTime)'
- );
-
+ const data=await driveRequest('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q='+q+'&fields=files(id,name,modifiedTime)');
  return data.files?.[0]||null;
 }
 
@@ -854,7 +752,6 @@ function mergeDB(local,remote){
  }
 
  const tx=new Map();
-
  for(const t of [...(remote.transactions||[]),...(local.transactions||[])]){
   if(t?.id)tx.set(t.id,t);
  }
@@ -864,7 +761,6 @@ function mergeDB(local,remote){
 
  for(const c of list){
   const own=transactions.filter(t=>t.customerId===c.id);
-
   c.points=own.reduce((sum,t)=>sum+(Number(t.earned)||0),0);
   c.visits=own.filter(t=>t.type!=='redeem').length;
   c.totalSpent=own.reduce((sum,t)=>sum+(Number(t.amount)||0),0);
@@ -906,7 +802,6 @@ async function writeDriveFile(data){
 
 async function syncWithDrive(){
  if(!accessToken||syncBusy)return;
-
  syncBusy=true;
  updateSyncStatus('جاري دمج البيانات...');
 
@@ -917,9 +812,7 @@ async function syncWithDrive(){
   let remote={customers:[],transactions:[]};
 
   if(driveFileId){
-   remote=await driveRequest(
-    'https://www.googleapis.com/drive/v3/files/'+driveFileId+'?alt=media'
-   );
+   remote=await driveRequest('https://www.googleapis.com/drive/v3/files/'+driveFileId+'?alt=media');
 
    if(!Array.isArray(remote.customers)||!Array.isArray(remote.transactions)){
     throw new Error('ملف بيانات Drive غير صالح');
@@ -927,11 +820,9 @@ async function syncWithDrive(){
   }
 
   db=mergeDB(db,remote);
-
   localStorage.setItem(KEY,JSON.stringify(db));
 
   await writeDriveFile(db);
-
   localStorage.removeItem(KEY+'_pending');
 
   renderCustomers();
@@ -950,19 +841,12 @@ async function syncWithDrive(){
 }
 
 async function createDriveBackup(){
- if(!accessToken){
-  throw new Error('سجل الدخول إلى Google أولًا.');
- }
+ if(!accessToken)throw new Error('سجل الدخول إلى Google أولًا.');
 
  const day=new Date().toISOString().slice(0,10);
  const name='kerolus-rewards-backup-'+day+'-'+Date.now()+'.json';
 
- const metadata={
-  name,
-  mimeType:'application/json',
-  parents:['appDataFolder']
- };
-
+ const metadata={name,mimeType:'application/json',parents:['appDataFolder']};
  const boundary='kerolus_backup_boundary';
 
  const body=
@@ -985,19 +869,14 @@ async function createDriveBackup(){
 
  const q=encodeURIComponent("name contains 'kerolus-rewards-backup-' and 'appDataFolder' in parents and trashed=false");
 
- const files=await driveRequest(
-  'https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q='+q+'&pageSize=100&fields=files(id,name,createdTime)'
- );
+ const files=await driveRequest('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q='+q+'&pageSize=100&fields=files(id,name,createdTime)');
 
  const old=(files.files||[])
   .sort((a,b)=>new Date(b.createdTime)-new Date(a.createdTime))
   .slice(30);
 
  for(const f of old){
-  await driveRequest(
-   'https://www.googleapis.com/drive/v3/files/'+f.id,
-   {method:'DELETE'}
-  );
+  await driveRequest('https://www.googleapis.com/drive/v3/files/'+f.id,{method:'DELETE'});
  }
 }
 
@@ -1006,7 +885,7 @@ document.getElementById('driveBackupBtn').onclick=async()=>{
  const msg=document.getElementById('backupMessage');
 
  if(!accessToken){
-  setMessage(msg,'سجل الدخول إلى Google أولًا قبل إنشاء نسخة على Drive.',true);
+  setMessage(msg,'سجل الدخول إلى Google أولًا.',true);
   return;
  }
 
@@ -1032,32 +911,32 @@ setInterval(()=>{
  }
 },20000);
 
-// Automatic backups at 2 PM and midnight while the app is open and connected.
+// Automatic backups at 2 PM and midnight while app is open.
 setInterval(()=>{
  if(!accessToken)return;
 
  const d=new Date();
  const day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  const minutes=d.getHours()*60+d.getMinutes();
-
  const slot=minutes>=14*60?'14':(minutes<60?'00':'');
 
  if(slot&&lastAutoBackupDay!==day+'-'+slot){
   lastAutoBackupDay=day+'-'+slot;
-
   createDriveBackup()
    .then(()=>updateSyncStatus('تم النسخ الاحتياطي التلقائي'))
    .catch(e=>updateSyncStatus('فشل النسخ الاحتياطي: '+e.message,true));
  }
 },60000);
 
-// Initial display and automatic attempt to reconnect to Google.
+// Initial display
 renderCustomers();
 renderHistory();
 document.getElementById('scanInput').focus();
 
+// Attempt a non-forced token request after page load.
+// Google may still require user interaction depending on the session.
 setTimeout(()=>{
- googleLogin(true);
+ googleLogin();
 },800);
 
 </script>
